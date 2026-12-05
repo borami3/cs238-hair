@@ -29,7 +29,7 @@ n_obs = len(observations)
 
 # we can change these if needed ? for pomdp struct
 gamma = 0.95
-horizon = 3  ## wash days
+horizon = 26  ## wash days
 
 # uniform - initial belief
 def initial_belief():
