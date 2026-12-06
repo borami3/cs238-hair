@@ -17,7 +17,7 @@ actions: 0 deep condition, 1 protein treatment, 2 clarify, 3 strand stretch test
 
 observation encoding (8 outcomes):
   o = 4*texture + 2*breakage + definition
-  texture     0 = dry,  1 = smooth
+  texture     0 = not soft (dry, stiff or coated),  1 = soft
   breakage    0 = low,  1 = high
   definition  0 = low,  1 = high
 
@@ -61,8 +61,9 @@ PARAMS = {
     "clarify_remove": 0.90,                   # high -> low after clarifying
 
     # ---------- observations ----------
-    # P(texture = smooth | M, B)
-    "p_smooth": {(1, 0): 0.80, (1, 1): 0.55, (0, 0): 0.25, (0, 1): 0.15},
+    # P(texture = soft | M, B). buildup coats hair: it can feel stiff when hydrated
+    # or slick/"moisturized" when dry, so texture is close to a coin flip when buildup is high
+    "p_smooth": {(1, 0): 0.80, (1, 1): 0.55, (0, 0): 0.25, (0, 1): 0.45},
     # P(breakage = high | D, P) for normal wash days and for the stretch test (more accurate)
     "p_break": {(1, 0): 0.80, (1, 1): 0.70, (0, 0): 0.45, (0, 1): 0.15},
     "p_break_stretch": {(1, 0): 0.95, (1, 1): 0.90, (0, 0): 0.75, (0, 1): 0.05},
