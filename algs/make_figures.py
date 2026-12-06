@@ -42,3 +42,22 @@ ax.legend(frameon=False, fontsize=9)
 ax.set_title("How well each policy's belief identifies porosity", fontsize=10, color=TEXT)
 fig.tight_layout(); fig.savefig(f"{d}/fig_porosity.png", dpi=200)
 print("saved figures to", d)
+
+# fig 3: how often each policy chose each action (stacked bars)
+ACTS = ["n_deep_condition", "n_protein_treatment", "n_clarify", "n_stretch_test"]
+LABELS = ["Deep condition", "Protein", "Clarify", "Stretch test"]
+ACOL = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+counts = df.groupby("policy")[ACTS].mean().reindex(ORDER)
+fig, ax = plt.subplots(figsize=(5, 3.2)); left = np.zeros(len(ORDER))
+for a, lab, c in zip(ACTS, LABELS, ACOL):
+    ax.barh(ORDER, counts[a], left=left, color=c, label=lab, edgecolor="white", linewidth=2, height=0.6)
+    for i, (x, w) in enumerate(zip(left, counts[a])):
+        if w >= 2: ax.text(x + w / 2, i, f"{w:.0f}", ha="center", va="center", color="white", fontsize=8)
+    left += counts[a].values
+ax.invert_yaxis(); ax.set_xlabel(f"Average times chosen per run ({len(traj[next(iter(traj))][0]) - 1} wash days)")
+ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
+for sp in ["top", "right"]: ax.spines[sp].set_visible(False)
+ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22))
+ax.set_title("How often each policy chose each action", fontsize=10, color=TEXT)
+fig.tight_layout(); fig.savefig(f"{d}/fig_actions.png", dpi=200)
+print("saved action figure")
