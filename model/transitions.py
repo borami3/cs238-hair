@@ -17,7 +17,7 @@ actions: 0 deep condition, 1 protein treatment, 2 clarify, 3 strand stretch test
 
 observation encoding (8 outcomes):
   o = 4*texture + 2*breakage + definition
-  texture     0 = not smooth (dry, stiff or coated),  1 = smooth
+  texture     0 = feels dry,  1 = feels smooth
   breakage    0 = low,  1 = high
   definition  0 = low,  1 = high
 
